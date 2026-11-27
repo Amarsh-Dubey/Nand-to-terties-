@@ -1,47 +1,74 @@
+// Draw a 64-by-20 box at screen row 59 while a key is held.
+// Each row uses four screen words (64 pixels) and rows are 32 words apart.
 (LOOP)
     @KBD
     D=M
-    @SET_BLACK
-    D;JNE
-    @color
-    M=0
-    @INIT_DRAW
-    0;JMP
+    @DRAW
+    D;JGT
 
-(SET_BLACK)
-    @color
-    M=-1
-
-(INIT_DRAW)
-    @16672
+    @18272
     D=A
-    @addr
+    @R13
     M=D
     @20
     D=A
-    @rows
+    @R14
     M=D
-
-(ROW_LOOP)
-    @rows
+(CLEAR_LOOP)
+    @R14
     D=M
     @LOOP
     D;JEQ
-    @color
-    D=M
-    @addr
+    @R13
     A=M
-    M=D
-    @color
+    M=0
+    A=A+1
+    M=0
+    A=A+1
+    M=0
+    A=A+1
+    M=0
+    @R13
     D=M
-    @addr
-    A=M+1
-    M=D
     @32
+    D=D+A
+    @R13
+    M=D
+    @R14
+    MD=M-1
+    @CLEAR_LOOP
+    0;JMP
+
+(DRAW)
+    @18272
     D=A
-    @addr
-    M=D+M
-    @rows
-    M=M-1
-    @ROW_LOOP
+    @R13
+    M=D
+    @20
+    D=A
+    @R14
+    M=D
+(DRAW_LOOP)
+    @R14
+    D=M
+    @LOOP
+    D;JEQ
+    @R13
+    A=M
+    M=-1
+    A=A+1
+    M=-1
+    A=A+1
+    M=-1
+    A=A+1
+    M=-1
+    @R13
+    D=M
+    @32
+    D=D+A
+    @R13
+    M=D
+    @R14
+    MD=M-1
+    @DRAW_LOOP
     0;JMP
